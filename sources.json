@@ -8,7 +8,10 @@
     "format      : file extension to save as — zip, csv, or json.",
     "cadence     : how often CMS publishes a new version — annual or quarterly.",
     "local_subfolder : subfolder under ./data/ where this source lands.",
-    "enabled     : set to false to skip without deleting the entry."
+    "enabled     : set to false to skip without deleting the entry.",
+    "paginate    : set to true for JSON API endpoints that return paged results.",
+    "             The downloader will walk all pages automatically and merge them.",
+    "             Leave false (or omit) for direct file downloads like zip or csv."
   ],
 
   "sources": [
@@ -21,6 +24,7 @@
       "format": "zip",
       "cadence": "annual",
       "local_subfolder": "hcris",
+      "paginate": false,
       "enabled": true
     },
 
@@ -32,6 +36,7 @@
       "format": "zip",
       "cadence": "annual",
       "local_subfolder": "hcris",
+      "paginate": false,
       "enabled": true
     },
 
@@ -43,6 +48,7 @@
       "format": "zip",
       "cadence": "annual",
       "local_subfolder": "hcris",
+      "paginate": false,
       "enabled": true
     },
 
@@ -54,6 +60,7 @@
       "format": "json",
       "cadence": "quarterly",
       "local_subfolder": "pos",
+      "paginate": true,
       "enabled": true
     },
 
@@ -65,6 +72,7 @@
       "format": "json",
       "cadence": "annual",
       "local_subfolder": "inpatient_puf",
+      "paginate": true,
       "enabled": true
     },
 
@@ -76,6 +84,7 @@
       "format": "json",
       "cadence": "annual",
       "local_subfolder": "outpatient_puf",
+      "paginate": true,
       "enabled": true
     },
 
@@ -87,6 +96,7 @@
       "format": "json",
       "cadence": "quarterly",
       "local_subfolder": "hospital_info",
+      "paginate": true,
       "enabled": true
     },
 
@@ -98,6 +108,7 @@
       "format": "json",
       "cadence": "quarterly",
       "local_subfolder": "hcahps",
+      "paginate": true,
       "enabled": true
     },
 
@@ -109,6 +120,7 @@
       "format": "json",
       "cadence": "annual",
       "local_subfolder": "readmissions",
+      "paginate": true,
       "enabled": true
     },
 
@@ -120,6 +132,7 @@
       "format": "json",
       "cadence": "annual",
       "local_subfolder": "mortality",
+      "paginate": true,
       "enabled": false
     },
 
@@ -131,6 +144,7 @@
       "format": "zip",
       "cadence": "annual",
       "local_subfolder": "ipps_rule",
+      "paginate": false,
       "enabled": false
     }
 

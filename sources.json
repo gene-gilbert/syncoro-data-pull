@@ -1,0 +1,138 @@
+{
+  "_readme": "CMS dataset sources for Stage 1 - Acquire. Add, remove, or disable sources here without touching any Python code.",
+  "_notes": [
+    "id          : unique key used as the saved filename. No spaces.",
+    "name        : human-readable label used in logs.",
+    "description : what the dataset contains and why we need it.",
+    "url         : direct download URL. For CMS data.cms.gov APIs, use the /data-api/v1/ path.",
+    "format      : file extension to save as — zip, csv, or json.",
+    "cadence     : how often CMS publishes a new version — annual or quarterly.",
+    "local_subfolder : subfolder under ./data/ where this source lands.",
+    "enabled     : set to false to skip without deleting the entry."
+  ],
+
+  "sources": [
+
+    {
+      "id": "hcris_fy2023",
+      "name": "HCRIS Hospital Cost Reports FY2023",
+      "description": "Medicare hospital cost reports. Contains beds, revenue, utilization, expenses, FTEs by facility. Form CMS-2552-10. Primary source for fact_facility_annual.",
+      "url": "https://downloads.cms.gov/files/hcris/HOSP10FY2023.zip",
+      "format": "zip",
+      "cadence": "annual",
+      "local_subfolder": "hcris",
+      "enabled": true
+    },
+
+    {
+      "id": "hcris_fy2022",
+      "name": "HCRIS Hospital Cost Reports FY2022",
+      "description": "Prior year cost reports retained for trend analysis. Same format as FY2023.",
+      "url": "https://downloads.cms.gov/files/hcris/HOSP10FY2022.zip",
+      "format": "zip",
+      "cadence": "annual",
+      "local_subfolder": "hcris",
+      "enabled": true
+    },
+
+    {
+      "id": "hcris_fy2021",
+      "name": "HCRIS Hospital Cost Reports FY2021",
+      "description": "Two prior years retained for 3-year trend baseline.",
+      "url": "https://downloads.cms.gov/files/hcris/HOSP10FY2021.zip",
+      "format": "zip",
+      "cadence": "annual",
+      "local_subfolder": "hcris",
+      "enabled": true
+    },
+
+    {
+      "id": "pos_hospitals",
+      "name": "Provider of Services File - Hospitals",
+      "description": "Master facility registry. CCN, name, address, bed size category, hospital type, ownership, teaching status, accreditation. Join key to all other sources. Updated quarterly.",
+      "url": "https://data.cms.gov/data-api/v1/dataset/d16a8977-6f02-4e4e-a8f4-c23b26571f7c/data?size=10000&offset=0",
+      "format": "json",
+      "cadence": "quarterly",
+      "local_subfolder": "pos",
+      "enabled": true
+    },
+
+    {
+      "id": "inpatient_puf_fy2022",
+      "name": "Medicare Inpatient Hospitals by Provider and Service FY2022",
+      "description": "Discharge counts, average charges, and Medicare payments broken down by hospital and MS-DRG. Powers service line volume analysis. Medicare FFS patients only.",
+      "url": "https://data.cms.gov/data-api/v1/dataset/97b21b6e-f5fc-4c9d-a7b0-b5bfc64b33a2/data?size=500000&offset=0",
+      "format": "json",
+      "cadence": "annual",
+      "local_subfolder": "inpatient_puf",
+      "enabled": true
+    },
+
+    {
+      "id": "outpatient_puf_cy2022",
+      "name": "Medicare Outpatient Hospitals by Provider and Service CY2022",
+      "description": "Outpatient service counts, charges, and Medicare payments by hospital and APC group. Covers imaging, same-day surgery, ED, infusion. Medicare FFS only.",
+      "url": "https://data.cms.gov/data-api/v1/dataset/c8b78ab5-2a7a-4b68-8f5e-5a2a2e9e5c6f/data?size=500000&offset=0",
+      "format": "json",
+      "cadence": "annual",
+      "local_subfolder": "outpatient_puf",
+      "enabled": true
+    },
+
+    {
+      "id": "hospital_general_info",
+      "name": "Hospital General Information",
+      "description": "Basic hospital profile from Care Compare: name, address, phone, type, ownership, overall star rating, emergency services flag. Good for dim_facility display fields.",
+      "url": "https://data.cms.gov/data-api/v1/dataset/f3e5f7b0-d837-4b4d-9e8f-8c7f3a5b9e1d/data?size=10000&offset=0",
+      "format": "json",
+      "cadence": "quarterly",
+      "local_subfolder": "hospital_info",
+      "enabled": true
+    },
+
+    {
+      "id": "hcahps_survey",
+      "name": "HCAHPS Patient Survey Results",
+      "description": "Patient experience scores for 4,400+ hospitals. Covers communication, responsiveness, discharge info, cleanliness, overall rating 1-10, recommendation rate. Powers fact_quality.",
+      "url": "https://data.cms.gov/data-api/v1/dataset/aef3c0c3-ab7e-46eb-8db6-3c6a5e4b8d2f/data?size=10000&offset=0",
+      "format": "json",
+      "cadence": "quarterly",
+      "local_subfolder": "hcahps",
+      "enabled": true
+    },
+
+    {
+      "id": "hospital_readmissions",
+      "name": "Hospital Readmissions Reduction Program",
+      "description": "30-day readmission rates by hospital and condition (AMI, HF, pneumonia, COPD, hip/knee, CABG). Key quality benchmark metric.",
+      "url": "https://data.cms.gov/data-api/v1/dataset/9b5e-7c3d/data?size=10000&offset=0",
+      "format": "json",
+      "cadence": "annual",
+      "local_subfolder": "readmissions",
+      "enabled": true
+    },
+
+    {
+      "id": "hospital_mortality",
+      "name": "Hospital Mortality Measures",
+      "description": "30-day risk-adjusted mortality rates by hospital and condition. AMI, HF, pneumonia, stroke, COPD, hip/knee. Powers fact_quality mortality measures.",
+      "url": "https://data.cms.gov/data-api/v1/dataset/ynj2-r877/data?size=10000&offset=0",
+      "format": "json",
+      "cadence": "annual",
+      "local_subfolder": "mortality",
+      "enabled": false
+    },
+
+    {
+      "id": "ipps_fy2024_impact",
+      "name": "IPPS FY2024 Final Rule - Hospital Impact File",
+      "description": "Case Mix Index, wage index, DSH/IME adjustments, cost-to-charge ratios per hospital. Published each August. Enriches fact_facility_annual with complexity and labor market context.",
+      "url": "https://www.cms.gov/medicareprovider-enrollment-and-certificationsapplicationforms/downloads/impact_file_fy2024_final_rule.zip",
+      "format": "zip",
+      "cadence": "annual",
+      "local_subfolder": "ipps_rule",
+      "enabled": false
+    }
+
+  ]
+}
